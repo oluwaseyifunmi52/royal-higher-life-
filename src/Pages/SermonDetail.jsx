@@ -25,7 +25,7 @@ export default function SermonDetail() {
 
     return (
         <article className="container mx-auto max-w-5xl px-4 py-10 sm:py-16">
-            <SEO title={sermon.title} description={sermon.description || `Watch ${sermon.title} from Royal HigherLife Christian Ministries.`} />
+            <SEO title={sermon.title} description={sermon.description || `Watch ${sermon.title} from Royal HigherLife Christian Ministries.`} url={`/sermons/${id}`} />
             <Link className="mb-6 inline-block text-sm font-semibold text-[var(--primary)] underline" to="/sermons">← All sermons</Link>
             <h1 className="mb-3 font-display text-3xl font-bold sm:text-4xl" style={{ color: "var(--text)" }}>{sermon.title}</h1>
             <div className="mb-6 flex flex-wrap gap-x-5 gap-y-2 text-sm" style={{ color: "var(--text-muted)" }}>

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import SEO from "../Components/SEO.jsx";
 import { getPublicGallery } from "../services/publicContentService";
 
 const asset = (path) => new URL(`../assets/${path}`, import.meta.url).href;
@@ -165,6 +166,7 @@ export default function Gallery() {
 
     return (
         <section className="gallery-section" id="gallery">
+            <SEO title="Photo Gallery" description="View photographs of worship, evangelism outreach and community activities involving Royal HigherLife Christian Ministries." url="/gallery" />
             <div className="container">
                 <div className="page-header">
                     <h1 className="section-title">Photo Gallery</h1>

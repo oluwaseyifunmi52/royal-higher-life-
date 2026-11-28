@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import SEO from "../Components/SEO.jsx";
 import { Link, useNavigate } from "react-router-dom";
 import { getPublicSermons } from "../services/publicContentService";
 
@@ -96,6 +97,7 @@ export default function Sermons() {
 
     return (
         <section className="sermons-section" id="sermons">
+            <SEO title="Sermon Library" description="Watch and listen to Christian sermons and Bible teachings from Royal HigherLife Christian Ministries." url="/sermons" />
             <div className="container">
                 <div className="page-header">
                     <h1 className="section-title">Sermon Library</h1>

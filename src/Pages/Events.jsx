@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import SEO from "../Components/SEO.jsx";
 import { getPublicEvents } from "../services/publicContentService";
 import EventRegistrationForm from "../Components/EventRegistrationForm.jsx";
 
@@ -67,6 +68,7 @@ export default function Events() {
 
     return (
         <section className="events-section" id="events">
+            <SEO title="Ministry Events" description="Explore worship gatherings, outreach programmes and ministry events hosted by Royal HigherLife Christian Ministries." url="/events" />
             <div className="container">
                 <div className="page-header">
                     <h1 className="section-title">Events</h1>

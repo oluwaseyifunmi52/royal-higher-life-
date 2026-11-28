@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import SEO from "../Components/SEO.jsx";
 import { getPublicLeadership } from "../services/publicContentService";
 
 export default function Leadership() {
@@ -17,6 +18,7 @@ export default function Leadership() {
 
     return (
         <section className="leadership-section" id="leadership">
+            <SEO title="Ministry Leadership" description="Learn about the leadership serving Royal HigherLife Christian Ministries and its commitment to the Gospel." url="/leadership" />
             <div className="container">
                 <div className="page-header">
                     <h1 className="section-title">Our Leadership</h1>

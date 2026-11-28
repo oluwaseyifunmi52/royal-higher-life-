@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import SEO from "../Components/SEO.jsx";
 import ReviewCard from "../Components/Cards/ReviewCard.jsx";
 import TestimonyForm from "../Components/TestimonyForm.jsx";
 import { getPublicReviews } from "../services/publicContentService.js";
@@ -27,6 +28,7 @@ export default function Reviews() {
 
     return (
         <section className="review-section">
+            <SEO title="Testimonies and Reviews" description="Read approved testimonies and reviews shared with Royal HigherLife Christian Ministries." url="/reviews" />
             <h2>Testimonies & Reviews</h2>
             <div id="reviewsContainer" aria-live="polite">
                 {loading ? <p role="status">Loading approved testimonies…</p> : error ? (

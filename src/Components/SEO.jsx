@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 const siteUrl = "https://www.royalhigherlife.org";
 const siteName = "Royal HigherLife Christian Ministries";
 const defaultDescription = "Royal HigherLife Christian Ministries (Outreach) is committed to spreading the Gospel of Jesus Christ through evangelism, discipleship, and compassionate outreach across Nigeria, Benin Republic, and Togo.";
-const defaultImage = `${siteUrl}/royal-logo.jpeg`;
+const defaultImage = `${siteUrl}/royal-logo.png`;
 
 export function SEO({ 
   title, 
@@ -60,7 +60,7 @@ export function SEO({
           "@type": "Organization",
           name: siteName,
           url: siteUrl,
-          logo: `${siteUrl}/royal-logo.jpeg`,
+          logo: `${siteUrl}/royal-logo.png`,
 sameAs: [
             "https://youtube.com",
             "https://wa.me/2349157754411"

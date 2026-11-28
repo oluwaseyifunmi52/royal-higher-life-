@@ -1,4 +1,5 @@
 import ContactForm from "../Components/ContactForm.jsx";
+import SEO from "../Components/SEO.jsx";
 import PrayerForm from "../Components/PrayerForm.jsx";
 import { useEffect, useRef, useState } from "react";
 import { getPublicSiteContent } from "../services/publicContentService";
@@ -34,6 +35,7 @@ export default function Contact() {
 
     return (
         <>
+            <SEO title="Contact Royal HigherLife" description="Contact Royal HigherLife Christian Ministries for enquiries, messages and prayer requests." url="/contact" />
             {(siteContent.phone || siteContent.email || siteContent.address || siteContent.officeHours) && (
                 <section className="container py-8" aria-label="Ministry contact details">
                     <h1>Contact Royal HigherLife</h1>

@@ -1,9 +1,11 @@
 import MissionCard from "../Components/Cards/MissionCard.jsx";
+import SEO from "../Components/SEO.jsx";
 import { BookOpen, Church, HandHeart, Megaphone } from "lucide-react";
 
 export default function Mission() {
     return (
         <section className="mission-section" id="mission-project">
+            <SEO title="Our Mission and Outreach" description="Learn about Royal HigherLife Christian Ministries work in evangelism, church planting, community support and Bible distribution." url="/mission" />
             <div className="mission-container">
                 <div className="page-header" style={{ textAlign: "center", marginBottom: "3rem" }}>
                     <span className="section-eyebrow">Mission Projects</span>

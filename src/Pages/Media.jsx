@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import SEO from "../Components/SEO.jsx";
 import { getPublicGallery } from "../services/publicContentService";
 
 const asset = (path) => new URL(`../assets/${path}`, import.meta.url).href;
@@ -92,6 +93,7 @@ export default function Media() {
 
     return (
         <>
+            <SEO title="Ministry Videos and Media" description="Watch ministry videos, listen to sermon audio and find live service content from Royal HigherLife Christian Ministries." url="/media" />
             <section className="media-section" id="videos" aria-label="Ministry videos">
                 <div className="container">
                     <div className="page-header">
