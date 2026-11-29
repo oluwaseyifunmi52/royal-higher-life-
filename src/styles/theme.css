@@ -211,7 +211,6 @@ a {
     transform: none;
 }
 
-.public-site .gallery-item:hover .gallery-image-wrapper img,
 .public-site .sermon-card:hover .sermon-thumbnail img,
 .public-site .sermon-card:hover .sermon-thumbnail video {
     transform: none;
@@ -4097,38 +4096,6 @@ input[type="radio"] {
     transition: transform 0.5s ease;
 }
 
-.gallery-item:hover .gallery-image-wrapper img {
-    transform: scale(1.05);
-}
-
-.gallery-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(8, 12, 24, 0.6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity var(--transition);
-}
-
-.gallery-item:hover .gallery-overlay {
-    opacity: 1;
-}
-
-.gallery-overlay svg {
-    width: 48px;
-    height: 48px;
-    color: var(--primary-strong);
-    stroke-width: 2.5;
-    transform: scale(0.8);
-    transition: transform var(--transition);
-}
-
-.gallery-item:hover .gallery-overlay svg {
-    transform: scale(1);
-}
-
 .gallery-info {
     padding: 1rem 1.2rem;
 }
@@ -4509,7 +4476,14 @@ input[type="radio"] {
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     flex-shrink: 1;
     transition: opacity 0.2s ease;
+    touch-action: none;
+    user-select: none;
+    will-change: transform;
 }
+
+.media-gallery-trigger { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.media-gallery-trigger:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.media-lightbox-content img { max-width: 100%; max-height: calc(100% - 3rem); object-fit: contain; }
 
 .lightbox-content img[loading="lazy"] {
     opacity: 0;

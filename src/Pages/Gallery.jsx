@@ -1,11 +1,9 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import SEO from "../Components/SEO.jsx";
-import { getPublicGallery } from "../services/publicContentService";
 
 const asset = (path) => new URL(`../assets/${path}`, import.meta.url).href;
 
-// These are the ministry photos already bundled with the site. Use them when
-// the public API has not been populated yet, as well as when it is unavailable.
+// The Gallery page uses these bundled ministry photos and videos as its content.
 const getBundledGalleryImages = () => [
     { _id: "local-1", title: "Worship Session", image: asset("royal12.jpeg"), category: "Worship" },
     { _id: "local-2", title: "Evangelism Outreach", image: asset("royal11.jpeg"), category: "Outreach" },
@@ -28,50 +26,27 @@ const getBundledGalleryImages = () => [
     { _id: "local-19", title: " ", image: asset("school 4.jpeg"), category: "School" },
     { _id: "local-20", title: "Agodi Correctional service Oyo state Nigeria", image: asset("royal1.jpeg"), category: "Correctional Home" },
     { _id: "local-21", title: "Agoue Benin.Rep", image: asset("royal3 (1).jpeg"), category: "Correctional Home" },
-    { _id: "local-22", title: "Some Member At Agoua", image: asset("RoyalLove.jpeg"), category: "Royal Workers" },
     // Ministry videos - actual video files, portrait orientation
     { _id: "video-1", title: "Ministry Video", videoUrl: asset("video.mp4"), mediaType: "video", mimeType: "video/mp4", category: "Video" },
     { _id: "video-2", title: "Ministry Video", videoUrl: asset("video1.mp4"), mediaType: "video", mimeType: "video/mp4", category: "Video" },
     { _id: "video-3", title: "Ministry Video", videoUrl: asset("video2.mp4"), mediaType: "video", mimeType: "video/mp4", category: "Video" },
     { _id: "video-4", title: "Ministry Video", videoUrl: asset("video3.mp4"), mediaType: "video", mimeType: "video/mp4", category: "Video" },
+    { _id: "video-5", title: "Ministry Video", videoUrl: asset("sent.mp4"), mediaType: "video", mimeType: "video/mp4", category: "Video" },
 ]
 
 export default function Gallery() {
-    const [images, setImages] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [images] = useState(getBundledGalleryImages);
     const [activeCategory, setActiveCategory] = useState("all");
     const [lightboxOpen, setLightboxOpen] = useState(false);
     const [lightboxIndex, setLightboxIndex] = useState(0);
-    const [categories, setCategories] = useState([]);
-    const [touchStartX, setTouchStartX] = useState(null);
-    const lightboxImgRef = useRef(null);
+    const categories = [...new Set(images.map((image) => image.category).filter(Boolean))];
     const previousActiveElement = useRef(null);
-
-    // Fetch gallery images from API
-    const fetchImages = async () => {
-        try {
-            const res = await getPublicGallery();
-            const data = Array.isArray(res?.data?.data) ? res.data.data : [];
-            const imageData = data.filter((item) => !item.mediaType || item.mediaType === "image" || item.mediaType === "video");
-            const displayedImages = imageData.length > 0 ? imageData : getBundledGalleryImages();
-            setImages(displayedImages);
-
-            // Extract unique categories
-            const uniqueCategories = [...new Set(displayedImages.map(img => img.category).filter(Boolean))];
-            setCategories(uniqueCategories);
-        } catch (err) {
-            console.error("Failed to fetch gallery images:", err);
-            const bundledImages = getBundledGalleryImages();
-            setImages(bundledImages);
-            setCategories([...new Set(bundledImages.map((image) => image.category))]);
-        } finally {
-            setLoading(false);
-        }
+    const zoomState = useRef({ scale: 1, x: 0, y: 0, pointers: new Map(), lastTap: 0, drag: null });
+    const [zoom, setZoom] = useState({ scale: 1, x: 0, y: 0 });
+    const resetZoom = () => {
+        zoomState.current = { ...zoomState.current, scale: 1, x: 0, y: 0, drag: null, pinch: null, pointers: new Map() };
+        setZoom({ scale: 1, x: 0, y: 0 });
     };
-
-    useEffect(() => {
-        fetchImages();
-    }, []);
 
     // Filter images by category - single declaration
     const filteredImages = activeCategory === "all"
@@ -81,6 +56,7 @@ export default function Gallery() {
     // Lightbox navigation
     const openLightbox = useCallback((index) => {
         previousActiveElement.current = document.activeElement;
+        resetZoom();
         setLightboxIndex(index);
         setLightboxOpen(true);
     }, []);
@@ -93,6 +69,7 @@ export default function Gallery() {
     }, []);
 
     const navigateLightboxDirection = useCallback((direction) => {
+        resetZoom();
         setLightboxIndex(prev => {
             const newIndex = prev + direction;
             if (newIndex < 0) return filteredImages.length - 1;
@@ -101,7 +78,69 @@ export default function Gallery() {
         });
     }, [filteredImages.length]);
 
-    // Zoom controls removed: every photo opens fitted to the screen.
+    const updateZoom = useCallback((scale, x, y) => {
+        const next = { scale: Math.max(1, Math.min(4, scale)), x, y };
+        if (next.scale === 1) { next.x = 0; next.y = 0; }
+        else {
+            const image = document.querySelector(".lightbox-content img");
+            const maxX = (image?.clientWidth || window.innerWidth) * (next.scale - 1) / 2;
+            const maxY = (image?.clientHeight || window.innerHeight) * (next.scale - 1) / 2;
+            next.x = Math.max(-maxX, Math.min(maxX, next.x));
+            next.y = Math.max(-maxY, Math.min(maxY, next.y));
+        }
+        zoomState.current = { ...zoomState.current, ...next };
+        setZoom(next);
+    }, []);
+
+    const handleWheel = useCallback((event) => {
+        event.preventDefault();
+        const rect = event.currentTarget.getBoundingClientRect();
+        const pointerX = event.clientX - (rect.left + rect.width / 2);
+        const pointerY = event.clientY - (rect.top + rect.height / 2);
+        const current = zoomState.current;
+        const scale = Math.max(1, Math.min(4, current.scale * (event.deltaY < 0 ? 1.2 : 1 / 1.2)));
+        const factor = scale / current.scale;
+        updateZoom(scale, pointerX - (pointerX - current.x) * factor, pointerY - (pointerY - current.y) * factor);
+    }, [updateZoom]);
+
+    const handlePointerDown = useCallback((event) => {
+        event.currentTarget.setPointerCapture(event.pointerId);
+        const pointers = zoomState.current.pointers;
+        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (pointers.size === 1 && zoomState.current.scale > 1) {
+            zoomState.current.drag = { x: event.clientX, y: event.clientY, originX: zoomState.current.x, originY: zoomState.current.y };
+        }
+        if (pointers.size === 2) {
+            const [a, b] = [...pointers.values()];
+            zoomState.current.pinch = { distance: Math.hypot(a.x - b.x, a.y - b.y), scale: zoomState.current.scale };
+        }
+    }, []);
+
+    const handlePointerMove = useCallback((event) => {
+        const state = zoomState.current;
+        if (!state.pointers.has(event.pointerId)) return;
+        state.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (state.pointers.size > 1 && state.pinch) {
+            const [a, b] = [...state.pointers.values()];
+            const distance = Math.hypot(a.x - b.x, a.y - b.y);
+            updateZoom(state.pinch.scale * (distance / state.pinch.distance), state.x, state.y);
+        } else if (state.drag && state.scale > 1) {
+            updateZoom(state.scale, state.drag.originX + event.clientX - state.drag.x, state.drag.originY + event.clientY - state.drag.y);
+        }
+    }, [updateZoom]);
+
+    const handlePointerUp = useCallback((event) => {
+        const state = zoomState.current;
+        const wasTap = state.pointers.size === 1 && !state.drag;
+        state.pointers.delete(event.pointerId);
+        state.drag = null;
+        if (state.pointers.size < 2) state.pinch = null;
+        if (wasTap) {
+            const now = Date.now();
+            if (now - state.lastTap < 320) updateZoom(state.scale > 1 ? 1 : 2, 0, 0);
+            state.lastTap = now;
+        }
+    }, [updateZoom]);
 
     const handleKeyDown = useCallback((e) => {
         if (!lightboxOpen) return;
@@ -110,30 +149,13 @@ export default function Gallery() {
         if (e.key === "Escape") closeLightbox();
     }, [lightboxOpen, closeLightbox, navigateLightboxDirection]);
 
-    // Touch swipe handling
-    const handleTouchStart = useCallback((e) => {
-        setTouchStartX(e.touches[0].clientX);
-    }, []);
-
-    const handleTouchEnd = useCallback((e) => {
-        if (touchStartX === null) return;
-        const touchEndX = e.changedTouches[0].clientX;
-        const diff = touchStartX - touchEndX;
-        if (Math.abs(diff) > 50) { // Minimum swipe distance
-            if (diff > 0) {
-                navigateLightboxDirection(1); // Swipe left - next
-            } else {
-                navigateLightboxDirection(-1); // Swipe right - previous
-            }
-        }
-        setTouchStartX(null);
-    }, [touchStartX, navigateLightboxDirection]);
-
     // Focus management and keyboard handling
     useEffect(() => {
         if (lightboxOpen) {
             previousActiveElement.current = document.activeElement;
             document.addEventListener("keydown", handleKeyDown);
+            const previousOverflow = document.body.style.overflow;
+            document.body.dataset.lightboxPreviousOverflow = previousOverflow;
             document.body.style.overflow = "hidden";
             // Focus the close button initially
             setTimeout(() => {
@@ -143,7 +165,8 @@ export default function Gallery() {
         }
         return () => {
             document.removeEventListener("keydown", handleKeyDown);
-            document.body.style.overflow = "";
+            document.body.style.overflow = document.body.dataset.lightboxPreviousOverflow || "";
+            delete document.body.dataset.lightboxPreviousOverflow;
         };
     }, [lightboxOpen, handleKeyDown]);
 
@@ -206,18 +229,7 @@ export default function Gallery() {
                     className="gallery-grid grid grid-cols-2 gap-[10px]! px-3! min-[641px]:gap-4! min-[769px]:px-4! min-[901px]:grid-cols-3 min-[901px]:gap-6!"
                     role="list"
                 >
-                    {loading ? (
-                        [...Array(12)].map((_, i) => (
-                            <div
-                                key={i}
-                                className="gallery-skeleton min-w-0! rounded-[14px]! p-[10px]! min-[641px]:rounded-[18px]! min-[641px]:p-0!"
-                                aria-hidden="true"
-                            >
-                                <div className="skeleton-image aspect-square! min-[641px]:aspect-[4/3]!"></div>
-                                <div className="skeleton-text"></div>
-                            </div>
-                        ))
-                    ) : filteredImages.length === 0 ? (
+                    {filteredImages.length === 0 ? (
                         <div className="no-images">
                             <div className="no-images-icon">
                                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -277,12 +289,6 @@ export default function Gallery() {
                                 event.currentTarget.src = asset("royal3.jpeg");
                             }}
                         />
-                        <div className="gallery-overlay">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                            </svg>
-                        </div>
                     </div>
                 )}
                 <div className="gallery-info min-w-0! p-0! min-[641px]:px-[1.2rem]! min-[641px]:py-4!">
@@ -306,8 +312,6 @@ export default function Gallery() {
                     role="dialog"
                     aria-modal="true"
                     aria-label="Image gallery"
-                    onTouchStart={handleTouchStart}
-                    onTouchEnd={handleTouchEnd}
                 >
                     <button
                         className="lightbox-close"
@@ -339,10 +343,18 @@ export default function Gallery() {
                         </svg>
                     </button>
 
-                    <div className="lightbox-content" ref={lightboxImgRef}>
+                    <div className="lightbox-content">
                         <img
                             src={getFullImageUrl(filteredImages[lightboxIndex])}
                             alt={filteredImages[lightboxIndex].title}
+                            draggable="false"
+                            onWheel={handleWheel}
+                            onDoubleClick={() => updateZoom(zoom.scale > 1 ? 1 : 2, 0, 0)}
+                            onPointerDown={handlePointerDown}
+                            onPointerMove={handlePointerMove}
+                            onPointerUp={handlePointerUp}
+                            onPointerCancel={handlePointerUp}
+                            style={{ transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})`, cursor: zoom.scale > 1 ? "grab" : "zoom-in" }}
                             onLoad={() => {
                                 // Image loaded successfully
                             }}

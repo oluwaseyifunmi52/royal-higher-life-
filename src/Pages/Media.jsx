@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SEO from "../Components/SEO.jsx";
 import { getPublicGallery } from "../services/publicContentService";
 
@@ -64,6 +64,94 @@ export default function Media() {
     const [publishedVideos, setPublishedVideos] = useState([]);
     const [publishedAudio, setPublishedAudio] = useState([]);
     const [liveStreamUrl, setLiveStreamUrl] = useState("");
+    const [lightboxIndex, setLightboxIndex] = useState(null);
+    const [zoom, setZoom] = useState({ scale: 1, x: 0, y: 0 });
+    const previousOverflow = useRef("");
+    const previousFocus = useRef(null);
+    const zoomRef = useRef({ scale: 1, x: 0, y: 0, pointers: new Map(), drag: null, pinch: null, lastTap: 0 });
+    const lightboxIsOpen = lightboxIndex !== null;
+
+    const closeLightbox = () => setLightboxIndex(null);
+    const setZoomState = (scale, x, y) => {
+        const next = { scale: Math.max(1, Math.min(4, scale)), x, y };
+        if (next.scale === 1) { next.x = 0; next.y = 0; }
+        else {
+            const image = document.querySelector(".media-lightbox-content img");
+            const maxX = (image?.clientWidth || window.innerWidth) * (next.scale - 1) / 2;
+            const maxY = (image?.clientHeight || window.innerHeight) * (next.scale - 1) / 2;
+            next.x = Math.max(-maxX, Math.min(maxX, next.x));
+            next.y = Math.max(-maxY, Math.min(maxY, next.y));
+        }
+        zoomRef.current = { ...zoomRef.current, ...next };
+        setZoom(next);
+    };
+
+    useEffect(() => {
+        if (!lightboxIsOpen) return undefined;
+        previousOverflow.current = document.body.style.overflow;
+        previousFocus.current = document.activeElement;
+        document.body.style.overflow = "hidden";
+        window.setTimeout(() => document.querySelector(".lightbox-close")?.focus(), 0);
+        return () => {
+            document.body.style.overflow = previousOverflow.current;
+            previousFocus.current?.focus?.();
+        };
+    }, [lightboxIsOpen]);
+
+    useEffect(() => {
+        if (lightboxIndex === null) return undefined;
+        const onKeyDown = (event) => {
+            if (event.key === "Escape") closeLightbox();
+            if (event.key === "ArrowLeft") { setZoomState(1, 0, 0); setLightboxIndex((index) => (index + galleryImages.length - 1) % galleryImages.length); }
+            if (event.key === "ArrowRight") { setZoomState(1, 0, 0); setLightboxIndex((index) => (index + 1) % galleryImages.length); }
+        };
+        document.addEventListener("keydown", onKeyDown);
+        return () => document.removeEventListener("keydown", onKeyDown);
+    }, [lightboxIndex]);
+
+    const handleZoomWheel = (event) => {
+        event.preventDefault();
+        const current = zoomRef.current;
+        const rect = event.currentTarget.getBoundingClientRect();
+        const px = event.clientX - (rect.left + rect.width / 2);
+        const py = event.clientY - (rect.top + rect.height / 2);
+        const scale = Math.max(1, Math.min(4, current.scale * (event.deltaY < 0 ? 1.2 : 1 / 1.2)));
+        const factor = scale / current.scale;
+        setZoomState(scale, px - (px - current.x) * factor, py - (py - current.y) * factor);
+    };
+    const handleZoomPointerDown = (event) => {
+        event.currentTarget.setPointerCapture(event.pointerId);
+        const state = zoomRef.current;
+        state.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (state.pointers.size === 1 && state.scale > 1) state.drag = { x: event.clientX, y: event.clientY, ox: state.x, oy: state.y };
+        if (state.pointers.size === 2) {
+            const [a, b] = [...state.pointers.values()];
+            state.pinch = { distance: Math.hypot(a.x - b.x, a.y - b.y), scale: state.scale };
+        }
+    };
+    const handleZoomPointerMove = (event) => {
+        const state = zoomRef.current;
+        if (!state.pointers.has(event.pointerId)) return;
+        state.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (state.pointers.size > 1 && state.pinch) {
+            const [a, b] = [...state.pointers.values()];
+            setZoomState(state.pinch.scale * Math.hypot(a.x - b.x, a.y - b.y) / state.pinch.distance, state.x, state.y);
+        } else if (state.drag && state.scale > 1) {
+            setZoomState(state.scale, state.drag.ox + event.clientX - state.drag.x, state.drag.oy + event.clientY - state.drag.y);
+        }
+    };
+    const handleZoomPointerUp = (event) => {
+        const state = zoomRef.current;
+        const tap = state.pointers.size === 1 && !state.drag;
+        state.pointers.delete(event.pointerId);
+        state.drag = null;
+        if (state.pointers.size < 2) state.pinch = null;
+        if (tap) {
+            const now = Date.now();
+            if (now - state.lastTap < 320) setZoomState(state.scale > 1 ? 1 : 2, 0, 0);
+            state.lastTap = now;
+        }
+    };
 
     useEffect(() => {
         getPublicGallery().then((response) => {
@@ -199,14 +287,10 @@ export default function Media() {
                     </div>
 
                     <div className="gallery-grid">
-                        {galleryImages.map((image) => (
-                            <img
-                                src={image.src}
-                                alt={image.alt}
-                                key={image.src}
-                                loading="lazy"
-                                className="w-full h-auto max-h-[400px] object-cover"
-                            />
+                        {galleryImages.map((image, index) => (
+                            <button key={image.src} type="button" className="media-gallery-trigger" aria-label={`Open image: ${image.alt}`} onClick={() => { previousFocus.current = document.activeElement; setZoomState(1, 0, 0); setLightboxIndex(index); }}>
+                                <img src={image.src} alt={image.alt} loading="lazy" className="w-full h-auto max-h-[400px] object-cover" />
+                            </button>
                         ))}
                     </div>
 
@@ -241,6 +325,28 @@ export default function Media() {
                     )}
                 </div>
             </section>
+            {lightboxIndex !== null && (
+                <div className="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Image viewer" onClick={(event) => { if (event.target === event.currentTarget) closeLightbox(); }}>
+                    <button className="lightbox-close" type="button" onClick={closeLightbox} aria-label="Close lightbox"><span aria-hidden="true">×</span></button>
+                    <button className="lightbox-nav lightbox-prev" type="button" aria-label="Previous image" onClick={() => { setZoomState(1, 0, 0); setLightboxIndex((index) => (index + galleryImages.length - 1) % galleryImages.length); }}>‹</button>
+                    <button className="lightbox-nav lightbox-next" type="button" aria-label="Next image" onClick={() => { setZoomState(1, 0, 0); setLightboxIndex((index) => (index + 1) % galleryImages.length); }}>›</button>
+                    <div className="lightbox-content media-lightbox-content" onClick={(event) => event.stopPropagation()}>
+                        <img
+                            src={galleryImages[lightboxIndex].src}
+                            alt={galleryImages[lightboxIndex].alt}
+                            draggable="false"
+                            onWheel={handleZoomWheel}
+                            onDoubleClick={() => setZoomState(zoom.scale > 1 ? 1 : 2, 0, 0)}
+                            onPointerDown={handleZoomPointerDown}
+                            onPointerMove={handleZoomPointerMove}
+                            onPointerUp={handleZoomPointerUp}
+                            onPointerCancel={handleZoomPointerUp}
+                            style={{ transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})`, cursor: zoom.scale > 1 ? "grab" : "zoom-in" }}
+                        />
+                        <div className="lightbox-info"><p className="lightbox-counter">{lightboxIndex + 1} of {galleryImages.length}</p></div>
+                    </div>
+                </div>
+            )}
         </>
     );
 }
