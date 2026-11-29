@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import SEO from "../Components/SEO.jsx";
+import VideoPlayer from "../Components/VideoPlayer.jsx";
 import { getPublicGallery } from "../services/publicContentService";
 
 const asset = (path) => new URL(`../assets/${path}`, import.meta.url).href;
@@ -194,13 +195,13 @@ export default function Media() {
                     <div className="video-grid">
                         {publishedVideos.length ? publishedVideos.map((item) => (
                             <article className="video-card" key={item._id}>
-                                {item.mimeType === "video/link" ? <iframe title={item.title} src={getEmbedUrl(item.videoUrl)} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /> : <video controls poster={item.thumbnailUrl || undefined}><source src={item.videoUrl} type={item.mimeType || "video/mp4"} />Your browser does not support the video tag.</video>}
+                                {item.mimeType === "video/link" ? <iframe title={item.title} src={getEmbedUrl(item.videoUrl)} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /> : <VideoPlayer poster={item.thumbnailUrl || undefined}><source src={item.videoUrl} type={item.mimeType || "video/mp4"} />Your browser does not support the video tag.</VideoPlayer>}
                                 <h3>{item.title}</h3>
                                 {item.description && <p>{item.description}</p>}
                             </article>
                         )) : videos.map((video) => (
                             <article className="video-card" key={video}>
-                                <video controls><source src={video} type="video/mp4" />Your browser does not support the video tag.</video>
+                                <VideoPlayer><source src={video} type="video/mp4" />Your browser does not support the video tag.</VideoPlayer>
                             </article>
                         ))}
                     </div>
@@ -243,10 +244,10 @@ export default function Media() {
                         </div>
 
                         <div className="video-area">
-                            <video controls autoPlay muted loop className="live-video">
+                            <VideoPlayer autoPlay muted loop className="live-video">
                                 <source src={liveVideo} type="video/mp4" />
                                 Your browser does not support the video tag.
-                            </video>
+                            </VideoPlayer>
                         </div>
 
                         <div className="chat-area">
@@ -308,13 +309,10 @@ export default function Media() {
                                                 allowFullScreen
                                             />
                                         ) : (
-                                            <video
-                                                controls
-                                                poster={item.thumbnailUrl || undefined}
-                                            >
+                                            <VideoPlayer poster={item.thumbnailUrl || undefined}>
                                                 <source src={item.videoUrl} type={item.mimeType || "video/mp4"} />
                                                 Your browser does not support the video tag.
-                                            </video>
+                                            </VideoPlayer>
                                         )}
                                         <h3>{item.title}</h3>
                                         {item.description && <p>{item.description}</p>}

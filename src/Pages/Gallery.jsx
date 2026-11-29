@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import SEO from "../Components/SEO.jsx";
+import VideoPlayer from "../Components/VideoPlayer.jsx";
 
 const asset = (path) => new URL(`../assets/${path}`, import.meta.url).href;
 
@@ -250,6 +251,7 @@ export default function Gallery() {
                 tabIndex={0}
                 onClick={() => { if (!isVideo) openLightbox(index); }}
                 onKeyDown={(e) => {
+                    if (e.target !== e.currentTarget) return;
                     if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
                         if (!isVideo) openLightbox(index);
@@ -257,12 +259,9 @@ export default function Gallery() {
                 }}
             >
                 {isVideo ? (
-                    <div className="gallery-image-wrapper video-wrapper max-h-[320px] flex items-center justify-center">
-                        <video
+                    <div className="gallery-image-wrapper gallery-video-wrapper video-wrapper max-h-[320px] flex items-center justify-center">
+                        <VideoPlayer
                             className="max-h-full max-w-full object-contain"
-                            controls
-                            playsInline
-                            preload="metadata"
                             onClick={(e) => e.stopPropagation()}
                             onError={(e) => {
                                 e.currentTarget.style.display = 'none';
@@ -275,7 +274,7 @@ export default function Gallery() {
                         >
                             <source src={image.videoUrl} type={image.mimeType || "video/mp4"} />
                             Your browser does not support the video tag.
-                        </video>
+                        </VideoPlayer>
                     </div>
                 ) : (
                     <div className="gallery-image-wrapper aspect-square! min-[641px]:aspect-[4/3]!">
