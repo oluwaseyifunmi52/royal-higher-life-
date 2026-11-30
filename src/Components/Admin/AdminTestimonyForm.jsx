@@ -38,7 +38,7 @@ export default function AdminTestimonyForm({ testimony, onClose, onSaved }) {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+        <div className="admin-form-modal fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
             <section className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-6 shadow-xl" role="dialog" aria-modal="true" aria-labelledby="testimony-form-title">
                 <div className="mb-5 flex items-center justify-between">
                     <h2 id="testimony-form-title" className="text-xl font-bold text-slate-900">Review testimony</h2>

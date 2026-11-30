@@ -666,6 +666,165 @@
    GALLERY PAGE RESPONSIVE
    ============================================================ */
 
+@media (max-width: 640px) {
+    .gallery-filters {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .gallery-filters .filter-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        width: 100%;
+        min-height: 44px;
+        margin: 0;
+        padding: 4px 1px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.2;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 640px) {
+    #mission-project {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 8px;
+        width: 100%;
+        padding: 0 12px;
+        box-sizing: border-box;
+        overflow-x: clip;
+    }
+
+    #mission-project > .mission-container {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+        margin: 0 0 8px;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    #mission-project > .mission-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 12px 10px;
+        border-radius: 12px;
+        box-sizing: border-box;
+    }
+
+    #mission-project > .mission-card h2 {
+        min-width: 0;
+        font-family: var(--font-display);
+        font-size: 15px;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    #mission-project > .mission-card .mission-content {
+        min-width: 0;
+        margin-top: 6px;
+        font-size: 13px;
+        line-height: 1.6;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #mission-project > #community > header {
+        display: contents;
+    }
+
+    #mission-project > #community h2 {
+        order: 0;
+        margin-bottom: 0;
+    }
+
+    #mission-project > #community .mission-content {
+        order: 1;
+    }
+
+    #mission-project > #community .mission-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        order: 2;
+        width: 100%;
+        margin-top: auto;
+        padding-top: 8px;
+    }
+
+    #mission-project > #community .mission-actions .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 34px;
+        height: 34px;
+        padding: 0 8px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.2;
+        box-sizing: border-box;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 359px) {
+    #mission-project > .mission-card .mission-content {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 359px) {
+    .gallery-filters {
+        gap: 3px;
+    }
+
+    .gallery-filters .filter-btn {
+        font-size: 12px;
+    }
+}
+
+@media (min-width: 641px) {
+    .gallery-filters {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        padding: 0 16px;
+    }
+
+    .gallery-filters .filter-btn {
+        padding: 0.6rem 0.25rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .gallery-filters .filter-btn {
+        padding: 0.7rem 1.3rem;
+        font-size: 0.9rem;
+    }
+}
+
 @media (max-width: 1024px) {
     .gallery-grid {
         grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -675,16 +834,6 @@
 @media (max-width: 768px) {
     .gallery-section {
         padding: 3rem 0 4rem;
-    }
-
-    .gallery-filters {
-        gap: 0.5rem;
-        padding: 0 0.75rem;
-    }
-
-    .filter-btn {
-        padding: 0.6rem 1rem;
-        font-size: 0.85rem;
     }
 
     .gallery-grid {
@@ -727,19 +876,120 @@
     }
 
     .lightbox-content img {
-        max-height: 70vh;
+        max-height: 100%;
     }
 }
 
 @media (max-width: 480px) {
     .gallery-grid {
-        grid-template-columns: 1fr;
+        /* Mobile: two equal picture columns per row */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Portrait video gallery items - compact, consistent sizing */
+.gallery-item video {
+    width: auto;
+    height: auto;
+    max-height: 320px;
+    max-width: 100%;
+    object-fit: contain;
+    background: #0b1220;
+    display: block;
+    margin: 0 auto;
+}
+
+.video-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+}
+
+/* Mobile: two columns, compact videos */
+@media (max-width: 640px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .filter-btn {
-        width: 100%;
-        text-align: center;
+    .gallery-item video {
+        max-height: 240px;
     }
+
+    .video-wrapper {
+        min-height: 160px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery-item video {
+        max-height: 200px;
+    }
+
+    .video-wrapper {
+        min-height: 140px;
+    }
+}
+
+/* Tablet: two columns */
+@media (min-width: 641px) and (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+
+    .gallery-item video {
+        max-height: 280px;
+    }
+
+    .video-wrapper {
+        min-height: 200px;
+    }
+}
+
+/* Laptop: three columns */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+
+    .gallery-item video {
+        max-height: 300px;
+    }
+
+    .video-wrapper {
+        min-height: 220px;
+    }
+}
+
+/* Desktop and ultrawide: constrain content width */
+@media (min-width: 1025px) {
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .gallery-item video {
+        max-height: 320px;
+    }
+
+    .video-wrapper {
+        min-height: 240px;
+    }
+}
+
+/* Video category filter button styling */
+.gallery-filters .filter-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-filters .filter-btn.active {
+    box-shadow: 0 2px 8px rgba(245, 176, 65, 0.2);
 }
 
 /* ============================================================
@@ -807,6 +1057,101 @@
    ABOUT PAGE RESPONSIVE
    ============================================================ */
 
+.about-main-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+    margin: 0 auto 3rem;
+}
+
+.about-intro-card {
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+    border-radius: 18px;
+    padding: 2rem;
+}
+
+.about-intro-card h2 {
+    margin-top: 0;
+}
+
+.about-intro-card p {
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.about-main-grid > .about-intro-card > h2 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    color: var(--success);
+}
+
+.about-main-grid > .about-intro-card > h2::before {
+    content: "✦";
+    color: var(--primary);
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
+.about-main-grid > .about-intro-card > h2::after {
+    content: "";
+    width: 34px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+}
+
+.about-full-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0 0 24px;
+    box-sizing: border-box;
+}
+
+#faith .faith-belief-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: 16px;
+}
+
+#faith .faith-belief-list strong,
+#faith .faith-belief-list span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#faith .faith-belief-list strong {
+    display: block;
+    margin: 0;
+}
+
+#founder .founder-image img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.about-intro-card .values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.about-intro-card .value-item {
+    min-width: 0;
+    padding: 1rem;
+}
+
+.about-intro-card .value-item p {
+    overflow-wrap: anywhere;
+}
+
 @media (max-width: 1024px) {
     .about-section {
         padding: 4rem 1.5rem 2.5rem;
@@ -824,6 +1169,46 @@
 
     .locations {
         grid-template-columns: 1fr;
+    }
+
+    .about-main-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 2rem;
+    }
+
+    .about-intro-card {
+        height: 100%;
+        padding: 1rem;
+    }
+
+    .about-intro-card .values-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .about-intro-card .value-item {
+        padding: 0.75rem;
+    }
+
+    .about-intro-card p,
+    .about-intro-card li,
+    .about-intro-card .value-item p {
+        font-size: 0.88rem;
+        line-height: 1.55;
+    }
+
+    .about-intro-card ul {
+        padding-left: 1rem;
+    }
+
+    .about-intro-card li {
+        margin-bottom: 0.45rem;
+    }
+
+    .about-full-card {
+        height: auto;
+        padding: 1.25rem;
     }
 
     .card-container {
@@ -847,6 +1232,31 @@
         min-width: auto;
         display: block;
         margin-bottom: 0.25rem;
+    }
+
+    #faith .faith-belief-list li {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 10px;
+        text-align: left;
+    }
+
+    #faith .faith-belief-list strong {
+        min-width: 0;
+        margin: 0;
+    }
+}
+
+@media (max-width: 359px) {
+    .about-main-grid {
+        gap: 8px;
+    }
+
+    .about-intro-card {
+        padding: 0.65rem;
+    }
+
+    .about-intro-card .value-item {
+        padding: 0.6rem;
     }
 }
 
@@ -892,6 +1302,42 @@
     .footer-bottom-content {
         flex-direction: column;
         text-align: center;
+    }
+}
+
+@media (max-width: 640px) {
+    .footer-bottom {
+        padding-bottom: 52px;
+    }
+
+    .footer-bottom-content {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        text-align: initial;
+    }
+
+    .footer-legal {
+        order: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .footer-legal a {
+        font-size: 12px;
+    }
+
+    .copyright {
+        order: 1;
+        max-width: 56%;
+        margin-left: auto;
+        text-align: right;
+        font-size: 13px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
     }
 }
 
@@ -1060,6 +1506,14 @@
     .payment-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .bank-details {
+        grid-template-columns: 1fr;
+    }
+
+    .bank-transfer-panel {
+        padding: 1.2rem;
+    }
 }
 
 @media (max-width: 560px) {
@@ -1071,159 +1525,198 @@
         grid-template-columns: 1fr;
     }
 
+    .payment-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .bank-transfer-panel {
+        gap: 0.9rem;
+        padding: 1.1rem;
+    }
+
+    .bank-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .copy-account-btn {
+        width: 100%;
+    }
+
     .form-grid-2 {
         grid-template-columns: 1fr;
     }
 }
 
-/* ============================================================
-   ADMIN DASHBOARD RESPONSIVE
-   ============================================================ */
-
+/* Admin shell: retain the desktop sidebar; adapt the live JSX for touch layouts. */
 @media (max-width: 1200px) {
-    .admin-sidebar {
-        width: 240px;
-    }
-
-    .admin-sidebar.collapsed {
-        width: 80px;
-    }
+    .admin-shell > .admin-sidebar { width: 240px; }
 }
 
-@media (max-width: 1024px) {
-    .admin-layout {
-        flex-direction: column;
-    }
+.admin-shell { width: 100%; min-height: 100vh; overflow-x: clip; }
+.admin-main, .admin-content { min-width: 0; width: 100%; }
+.admin-tab-strip { scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.admin-sidebar-toggle { display: none; }
+.admin-drawer-backdrop { display: none; }
+.admin-table-container { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.admin-form-modal form input,
+.admin-form-modal form select,
+.admin-form-modal form textarea { min-width: 0; max-width: 100%; }
 
-    .admin-sidebar {
-        width: 100%;
-        height: auto;
-        min-height: auto;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 100;
-        border-radius: 20px 20px 0 0;
-        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
-        transform: translateY(100%);
-        transition: transform 0.3s ease;
-    }
-
-    .admin-sidebar.open {
-        transform: translateY(0);
-    }
-
-    .admin-sidebar.collapsed {
-        width: 100%;
-    }
-
-    .admin-main {
-        padding-bottom: 80px;
-    }
-
+@media (max-width: 1023px) {
     .admin-sidebar-toggle {
-        display: flex !important;
+        display: grid !important;
+        position: static;
+        inset: auto;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        transform: none;
+        border: 1px solid #d8dce4;
+        border-radius: 10px;
+        color: #f5b041;
+        background: #101827;
+        box-shadow: none;
+        z-index: auto;
     }
+
+    .admin-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 80;
+        width: min(18rem, 86vw);
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        max-height: 100dvh;
+        overflow: hidden;
+        border-radius: 0;
+        box-shadow: 12px 0 32px rgba(4, 10, 20, .28);
+    }
+
+    .admin-sidebar:not(.open) { pointer-events: none; }
+    .admin-sidebar-nav { min-height: 0; overscroll-behavior: contain; }
+    .admin-sidebar-label { display: inline; }
+
+    .admin-drawer-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 70;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: rgba(6, 12, 23, .58);
+        cursor: default;
+    }
+
+    .admin-main { flex: 1 1 auto; }
+    .admin-content { padding: 20px 24px; }
+    .admin-tab-strip { display: none; }
+    .admin-stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .admin-shell .recharts-responsive-container { max-width: 100%; }
 }
 
-@media (max-width: 768px) {
-    .admin-page {
-        padding: 1rem;
+@media (max-width: 767px) {
+    .admin-navbar { z-index: 60; }
+    .admin-navbar-inner { gap: 8px; padding: 10px 12px; }
+    .admin-navbar-heading { min-width: 0; flex: 1 1 auto; gap: 8px; }
+    .admin-navbar-title { min-width: 0; }
+    .admin-navbar-mobile-title {
+        display: block;
+        max-width: 100%;
+        margin: 0;
+        color: #172033;
+        font-size: clamp(1rem, 4vw, 1.25rem);
+        line-height: 1.15;
+        overflow-wrap: anywhere;
     }
-
-    .admin-tabs {
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 0.5rem;
+    .admin-navbar-desktop-title { display: none !important; }
+    .admin-navbar-controls { flex: 0 0 auto; gap: 6px; }
+    .admin-navbar-controls > button,
+    .admin-profile-trigger {
+        display: grid;
+        place-items: center;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
     }
-
-    .admin-tab {
-        white-space: nowrap;
-        padding: 0.75rem 1rem;
-        font-size: 0.85rem;
-    }
-
-    .admin-table-container {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        margin: 0 -1rem;
-        padding: 0 1rem;
-    }
-
-    .admin-table {
-        min-width: 700px;
-    }
-
-    .admin-modal {
-        margin: 1rem;
-        max-width: calc(100% - 2rem);
-        max-height: calc(100vh - 2rem);
-    }
-
-    .admin-form {
-        padding: 1.5rem;
-    }
-
-    .admin-stats-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .admin-chart-grid {
-        grid-template-columns: 1fr;
-    }
+    .admin-profile-trigger > svg:last-child { display: none; }
+    .admin-profile-trigger img { width: 32px; height: 32px; }
+    .admin-content { padding: 18px 16px; }
+    .admin-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .admin-stats-grid > article { min-width: 0; padding: 14px; border-radius: 12px; }
+    .admin-stats-grid > article > div:first-child { width: 40px; height: 40px; }
+    .admin-stats-grid > article h2 { margin-top: 12px; line-height: 1.35; overflow-wrap: anywhere; }
+    .admin-stats-grid > article p { font-size: clamp(1.1rem, 5vw, 1.45rem); line-height: 1.2; overflow-wrap: anywhere; }
+    .admin-list-heading { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .admin-list-heading > * { min-width: 0; width: 100%; }
+    .admin-list-heading > h2 { font-size: 1.25rem; line-height: 1.25; }
+    .admin-shell .overflow-x-auto { max-width: 100%; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+    .admin-shell .overflow-x-auto > table { width: max-content; min-width: 640px; max-width: none; }
+    .admin-users-manager .overflow-x-auto { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+    .admin-users-manager .overflow-x-auto > table { width: max-content; min-width: 640px; max-width: none; }
+    .admin-shell .overflow-x-auto > table th,
+    .admin-shell .overflow-x-auto > table td,
+    .admin-users-manager .overflow-x-auto > table :is(th, td) { padding: 10px 12px; overflow-wrap: anywhere; vertical-align: top; }
+    .admin-shell .admin-table { min-width: 700px; }
+    .admin-shell .flex.justify-between { flex-wrap: wrap; gap: 12px; }
+    .admin-shell :is(article, section, li, p, dd) { min-width: 0; overflow-wrap: anywhere; }
+    .admin-users-manager :is(input, select, button) { min-height: 44px; font-size: 16px; }
+    .admin-users-manager .flex.flex-wrap { row-gap: 8px; }
+    .admin-registration-page { padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)); }
+    .admin-shell .grid > * { min-width: 0; }
+    .admin-shell .overflow-hidden { min-width: 0; }
+    .admin-shell [class*="rounded-2xl"],
+    .admin-shell [class*="rounded-3xl"] { border-radius: 12px; }
+    .admin-form-modal { align-items: flex-start; overflow-y: auto; padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); }
+    .admin-form-modal > :first-child { width: 100%; max-width: 32rem; max-height: calc(100dvh - 24px); margin: auto 0 !important; overflow-y: auto; overscroll-behavior: contain; }
+    .admin-form-modal :is(header, form) { padding: 16px; }
+    .admin-form-modal form input,
+    .admin-form-modal form select,
+    .admin-form-modal form textarea { min-height: 44px; font-size: 16px; }
+    .admin-form-modal form > div:last-child { position: sticky; bottom: -16px; z-index: 2; padding: 12px 0 16px; background: #fff; }
+    .admin-form-modal .grid-cols-2 { grid-template-columns: minmax(0, 1fr); }
+    .admin-shell button, .admin-shell select, .admin-shell input { min-height: 44px; }
+    .admin-shell select, .admin-shell input[type="search"], .admin-shell input[aria-label^="Search"] { max-width: 100%; }
+    .admin-shell [aria-labelledby="admin-quick-actions"] { padding: 16px; }
+    .admin-shell [aria-labelledby="admin-quick-actions"] > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .admin-shell [aria-labelledby="admin-quick-actions"] button { min-width: 0; min-height: 48px; padding: 10px; line-height: 1.3; overflow-wrap: anywhere; }
+    .admin-shell .absolute.right-0 { right: 0; max-width: calc(100vw - 24px); }
 }
 
 @media (max-width: 480px) {
-    .admin-modal {
-        margin: 0.5rem;
-        max-width: calc(100% - 1rem);
-        max-height: calc(100vh - 1rem);
-        border-radius: 16px;
-    }
-
-    .admin-form {
-        padding: 1.25rem;
-    }
-
-    .admin-form .form-grid-2 {
-        grid-template-columns: 1fr;
-    }
-
-    .admin-actions {
-        flex-direction: column;
-    }
-
-    .admin-actions .btn {
-        width: 100%;
-    }
+    .admin-content { padding: 16px 12px; }
+    .admin-stats-grid { gap: 10px; }
+    .admin-stats-grid > article { padding: 12px; }
+    .admin-stats-grid > article h2 { font-size: .78rem; }
+    .admin-shell .admin-list-view > :not([hidden]) ~ :not([hidden]) { margin-top: 16px; }
+    .admin-shell .admin-form-modal .flex.gap-3 { flex-wrap: wrap; }
+    .admin-shell .admin-form-modal .flex.gap-3 > button { min-width: 0; }
+    .admin-auth-page { min-height: 100vh; min-height: 100dvh; padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)); }
+    .admin-auth-card { padding: 22px 18px; border-radius: 16px; }
+    .admin-auth-foot { line-height: 1.5; overflow-wrap: anywhere; }
 }
 
-/* Admin sidebar toggle button */
-.admin-sidebar-toggle {
-    display: none;
-    position: fixed;
-    bottom: 1.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary-strong), var(--primary));
-    border: none;
-    color: #141a2e;
-    box-shadow: var(--shadow);
-    z-index: 99;
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
+@media (max-width: 359px) {
+    .admin-navbar-inner { gap: 4px; padding: 10px 8px; }
+    .admin-navbar-heading { gap: 4px; }
+    .admin-navbar-controls { gap: 4px; }
+    .admin-content { padding-right: 10px; padding-left: 10px; }
+    .admin-stats-grid { grid-template-columns: minmax(0, 1fr); }
+    .admin-password-rules { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (max-width: 1024px) {
-    .admin-sidebar-toggle {
-        display: flex !important;
-    }
+@media (min-width: 768px) and (max-width: 1023px) {
+    .admin-navbar-mobile-title { display: block; }
+    .admin-navbar-desktop-title { display: none !important; }
+}
+
+@media (min-width: 1024px) {
+    .admin-navbar-mobile-title { display: none; }
+    .admin-navbar-desktop-title { display: block !important; }
 }
 
 /* ============================================================
@@ -1395,4 +1888,641 @@ textarea,
 .auth-input-shell .auth-icon-button:focus-visible {
     outline: 2px solid var(--primary, #f5b335);
     outline-offset: 1px;
+}
+
+/* ============================================================
+   MINISTRY BOXES — TWO COLUMNS ON MOBILE (<= 900px)
+   About the Ministry (Our Vision / Our Mission / Core Beliefs /
+   Ministry Purpose) and Ministry Activities (Worship / Prayer /
+   Evangelism / Outreach / Community Development).
+   ============================================================ */
+
+@media (max-width: 900px) {
+    /* A. About the Ministry: two boxes per row. */
+    .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    /* B. Ministry Activities: exactly two columns. */
+    .activities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    /* The fifth box (Community Development) sits alone on the final row,
+       centred and exactly as wide as one of the other four cards. */
+    .activities-grid > .activity-card:nth-child(5) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc((100% - 12px) / 2);
+    }
+
+    /* C. Compact mobile cards. */
+    .card,
+    .about-card,
+    .activity-card {
+        padding: 16px 12px;
+    }
+
+    .about-card h3,
+    .activity-title {
+        font-size: 15px;
+        margin-bottom: 0.55rem;
+    }
+
+    .about-card p,
+    .activity-description {
+        font-size: 12px;
+    }
+
+    .activity-description {
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+
+    /* Icons reduced proportionally with the cards. */
+    .about-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        margin-bottom: 0.85rem;
+    }
+
+    .about-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .activity-icon {
+        font-size: 2.25rem;
+        margin-bottom: 0.7rem;
+    }
+}
+
+/* ============================================================
+   FORMS — MOBILE RESPONSIVENESS (<= 560px)
+   Contact, volunteer, prayer, testimony, newsletter, partnership,
+   registration/auth, donation, event registration and dashboard
+   forms all share these controls.
+   ============================================================ */
+
+@media (max-width: 560px) {
+    /* A. Form containers: fit the viewport, never overflow. */
+    .contact-form,
+    .form-box,
+    .auth-box,
+    .auth-panel,
+    .donation-form,
+    .donation-track-form,
+    .review-section form {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding-left: 16px;
+        padding-right: 16px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* The contact page grid must never force a column wider than the
+       viewport (minmax(300px, 1fr) clipped fields at 320px). */
+    .Message-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* B. Inputs, selects and textareas. 16px text stops the automatic
+       iOS focus zoom; controls keep their existing colours, borders,
+       validation and dropdown behaviour. */
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+        box-sizing: border-box;
+        width: 100%;
+        font-size: 16px;
+        min-height: 46px;
+        padding: 12px 14px;
+        border-radius: 14px;
+    }
+
+    /* C. Side-by-side field rows stack into a single full-width column. */
+    .row,
+    .form-grid-2,
+    .auth-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* D. Submit buttons: full width and easy to tap with one hand.
+       Colours, hover/active/disabled states are untouched. */
+    /* min-height needs !important: buttons carrying tabindex="0" also match
+       the global touch-target rule ([tabindex]:not([tabindex="-1"]),
+       specificity 0-2-0) which otherwise pins them to 44px. */
+    button[type="submit"],
+    .submit-btn,
+    .auth-submit,
+    .donate-btn {
+        width: 100%;
+        min-height: 46px !important;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 640px) {
+    .about-section {
+        width: 100%;
+        padding: 12px;
+        box-sizing: border-box;
+        overflow-x: clip;
+    }
+
+    .about-section > .container {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .about-section .page-header {
+        margin: 0 auto 18px;
+        padding: 0;
+        text-align: center;
+    }
+
+    .about-section .page-header .section-title {
+        color: #f5b942;
+        font-family: var(--font-display);
+        font-size: 21px;
+        line-height: 1.25;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .about-section .page-header .section-subtitle {
+        margin: 10px 0 18px;
+        color: var(--text-muted);
+        font-size: 13px;
+        line-height: 1.6;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .about-section .card {
+        min-width: 0;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 12px;
+        box-sizing: border-box;
+        border: 1px solid #252f44;
+        border-radius: 12px;
+        background: #171e2e;
+        box-shadow: none;
+    }
+
+    .about-section .card p,
+    .about-section .card li,
+    .about-section .card span {
+        color: var(--text-muted);
+        font-size: 13px;
+        line-height: 1.6;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .about-section .card h2 {
+        margin: 0 0 8px;
+        color: #f5b942;
+        font-family: var(--font-display);
+        font-size: 16px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .about-section .about-main-grid,
+    .about-section .about-intro-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        min-width: 0;
+        margin: 0 0 8px;
+    }
+
+    .about-section .about-intro-card,
+    .about-section .about-full-card,
+    .about-section .about-mobile-wide {
+        min-width: 0;
+        height: auto;
+    }
+
+    .about-section .about-intro-card > h2 {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        margin-bottom: 8px;
+        color: #34d1a5;
+        font-size: 15px;
+    }
+
+    .about-section .about-intro-card > h2::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #f5b942;
+    }
+
+    .about-section .about-intro-card > h2::after {
+        content: "";
+        width: 22px;
+        height: 2px;
+        border-radius: 2px;
+        background: #f5b942;
+    }
+
+    .about-section .about-main-grid > .about-mobile-wide {
+        grid-column: 1 / -1;
+    }
+
+    .about-section .about-intro-card h4 {
+        margin: 8px 0 5px;
+        color: #fff;
+        font-family: var(--font-display);
+        font-size: 12px;
+    }
+
+    .about-section .about-activities-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 8px;
+        row-gap: 5px;
+        margin: 0;
+        padding-left: 15px;
+    }
+
+    .about-section .about-activities-grid li {
+        min-width: 0;
+        padding: 0;
+        color: var(--text);
+        font-size: 13px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .about-section .about-intro-card .values-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        min-width: 0;
+        margin-top: 8px;
+    }
+
+    .about-section .about-intro-card .value-item {
+        min-width: 0;
+        padding: 8px;
+        border: 1px solid #2a3449;
+        border-radius: 8px;
+        box-sizing: border-box;
+        background: #1c2437;
+    }
+
+    .about-section .about-intro-card .value-item h3 {
+        margin: 0 0 3px;
+        color: #f5b942;
+        font-family: var(--font-display);
+        font-size: 14px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+
+    .about-section .about-intro-card .value-item p {
+        margin: 0;
+        color: var(--text);
+        font-size: 9.5px;
+        line-height: 1.5;
+    }
+
+    .about-section #faith,
+    .about-section #fields,
+    .about-section #founder {
+        width: 100%;
+        margin: 0 0 8px;
+        padding: 12px;
+    }
+
+    .about-section #faith h2,
+    .about-section #fields h2,
+    .about-section #founder h2 {
+        color: #f5b942;
+        font-family: var(--font-display);
+        font-size: 16px;
+    }
+
+    .about-section #faith .faith-belief-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .about-section #faith .faith-row {
+        display: grid;
+        grid-template-columns: 34% minmax(0, 1fr);
+        gap: 6px;
+        min-width: 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #252f44;
+        text-align: left;
+    }
+
+    .about-section #faith .faith-row:last-child {
+        border-bottom: none;
+    }
+
+    .about-section #faith .faith-row strong {
+        display: block;
+        min-width: 0;
+        margin: 0;
+        color: #f5b942;
+        font-family: var(--font-display);
+        font-size: 13px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .about-section #faith .faith-row span {
+        min-width: 0;
+        color: var(--text);
+        font-size: 13px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .about-section #fields > p {
+        margin-bottom: 10px;
+    }
+
+    .about-section #fields .mission-fields-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 10px;
+        row-gap: 12px;
+        min-width: 0;
+        margin-top: 8px;
+        text-align: left;
+    }
+
+    .about-section #fields .mission-fields-grid > div {
+        min-width: 0;
+        padding: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .about-section #fields .mission-fields-grid h3 {
+        margin: 0 0 3px;
+        color: #f5b942;
+        font-family: var(--font-display);
+        font-size: 14px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .about-section #fields .mission-fields-grid p {
+        margin: 0;
+        color: var(--text);
+        font-size: 9.5px;
+        line-height: 1.5;
+    }
+
+    .about-section #founder .founder-image {
+        display: none;
+    }
+
+    .about-section #founder p {
+        margin: 0 0 8px;
+        color: var(--text-muted);
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .about-section #founder p:last-child {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 359px) {
+    .about-section .card p,
+    .about-section .card li,
+    .about-section .card span {
+        font-size: 13px;
+    }
+
+    .about-section .about-intro-card .value-item p,
+    .about-section #fields .mission-fields-grid p {
+        font-size: 12px;
+    }
+
+    .about-section #founder p {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-section .about-intro-card {
+        padding: 0.9rem;
+    }
+
+    .about-section .about-intro-card .value-item {
+        padding: 0.75rem;
+    }
+
+    .Message-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 359px) {
+    .about-section .about-intro-card {
+        padding: 0.65rem;
+    }
+
+    .about-section .about-intro-card .value-item {
+        padding: 0.6rem;
+    }
+}
+
+/* ============================================================
+   PHONE COMPOSITIONS (320px - 430px)
+   Intentional single-column layouts, fluid type, comfortable
+   touch targets, portrait-aware video sizing. Placed last so
+   these rules win over wider breakpoints on phone screens.
+   ============================================================ */
+@media (max-width: 430px) {
+    .section-title {
+        font-size: clamp(1.5rem, 5vw, 2rem);
+    }
+
+    .section-subtitle,
+    .section-intro {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .gallery-grid,
+    .sermons-grid,
+    .events-grid,
+    .activities-grid,
+    .testimonies-grid,
+    .video-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .gallery-item video,
+    .video-card video,
+    .live-video,
+    .hero-video,
+    video {
+        max-height: 200px;
+        width: auto;
+        max-width: 100%;
+        margin: 0 auto;
+        display: block;
+    }
+
+    .btn,
+    button[type="submit"],
+    .submit-btn,
+    .auth-submit {
+        min-height: 46px;
+        min-width: 46px;
+        font-size: 0.95rem;
+    }
+
+    input,
+    select,
+    textarea {
+        min-height: 46px;
+        font-size: 1rem;
+    }
+
+    .container,
+    .page-container {
+        width: min(100%, 92%);
+        padding-left: 1rem;
+        padding-right: 1rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero {
+        min-height: 55vh;
+        padding: 56px 16px;
+    }
+
+    .hero h1 {
+        font-size: clamp(1.9rem, 8vw, 2.8rem);
+    }
+
+    .cta {
+        padding: 3rem 1.25rem;
+    }
+
+    .gallery-image-wrapper,
+    .video-wrapper {
+        min-height: 0;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+}
+
+/* ============================================================
+   ULTRAWIDE DISPLAYS (2560px and above)
+   Controlled maximum-width containers so content never
+   stretches excessively; intentional, centred composition.
+   ============================================================ */
+@media (min-width: 2560px) {
+    .container,
+    .page-container,
+    .footer-container,
+    .hero-content,
+    .cta {
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding-left: 3rem;
+        padding-right: 3rem;
+    }
+}
+
+/* Public pages: one controlled content measure, with phone-specific layout
+   corrections placed after the legacy component breakpoints above. */
+.public-site .container,
+.public-site .page-container,
+.public-site .footer-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(1rem, 3vw, 2rem);
+    padding-right: clamp(1rem, 3vw, 2rem);
+}
+
+.public-site :where(.gallery-image-wrapper, .video-wrapper, .sermon-thumbnail, .team-image) {
+    overflow: hidden;
+}
+
+.public-site :where(.gallery-image-wrapper img, .team-image img, .welcome-image img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 430px) {
+    .public-site :where(.about-main-grid, .about-intro-grid, .about-activities-grid, .mission-grid, .donation-grid, .contact-container) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .public-site .about-section .card p,
+    .public-site .about-section .card li,
+    .public-site .about-section .card span,
+    .public-site .about-section .value-item p,
+    .public-site .about-section #fields .mission-fields-grid p {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .public-site .about-section .about-intro-card .value-item p,
+    .public-site .about-section #fields .mission-fields-grid p {
+        font-size: 13px;
+    }
+
+    .public-site .Message-container {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .public-site .section-cta :where(a, button),
+    .public-site .cta-buttons :where(a, button) {
+        min-height: 46px;
+    }
+}
+
+@media (min-width: 1600px) {
+    .public-site .container,
+    .public-site .page-container,
+    .public-site .footer-container {
+        max-width: 1360px;
+    }
 }

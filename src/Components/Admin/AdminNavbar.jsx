@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 import {
     Search,
     Bell,
@@ -15,11 +17,14 @@ import {
     X,
 } from "lucide-react";
 
-export default function AdminNavbar({ sidebarOpen, onSidebarToggle }) {
+export default function AdminNavbar({ sidebarOpen, onSidebarToggle, activeSection }) {
     const [darkMode, setDarkMode] = useState(false);
     const [openMenu, setOpenMenu] = useState(false);
+    const { user, logoutUser } = useAuth();
+    const navigate = useNavigate();
+    const handleLogout = () => { logoutUser(); sessionStorage.removeItem("adminRole"); navigate("/admin/login", { replace: true }); };
 
-    const today = new Date().toLocaleDateString("en-US", {
+    const today = new Date().toLocaleDateString("en-NG", {
         weekday: "long",
         month: "long",
         day: "numeric",
@@ -30,15 +35,15 @@ export default function AdminNavbar({ sidebarOpen, onSidebarToggle }) {
         <motion.header
             initial={{ y: -40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            className="bg-slate-50 shadow-md border-b sticky top-0 z-40"
+            className="admin-navbar bg-slate-50 shadow-md border-b sticky top-0 z-40"
         >
-            <div className="flex items-center justify-between px-4 md:px-8 py-3 md:py-4">
+            <div className="admin-navbar-inner flex items-center justify-between px-4 md:px-8 py-3 md:py-4">
 
                 {/* Left - Sidebar Toggle + Title */}
-                <div className="flex items-center gap-3 md:gap-4">
+                <div className="admin-navbar-heading flex items-center gap-3 md:gap-4">
                     <button
                         onClick={onSidebarToggle}
-                        className="admin-sidebar-toggle md:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 transition text-slate-700"
+                        className="admin-sidebar-toggle p-2 rounded-xl bg-slate-100 hover:bg-slate-200 transition text-slate-700"
                         aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
                         aria-expanded={sidebarOpen}
                     >
@@ -49,19 +54,20 @@ export default function AdminNavbar({ sidebarOpen, onSidebarToggle }) {
                         )}
                     </button>
 
-                    <div className="hidden sm:block">
-                        <h1 className="text-xl md:text-2xl font-bold text-slate-800">
-                            Admin Dashboard
-                        </h1>
-                        <div className="flex items-center gap-2 text-slate-500 mt-0.5">
-                            <CalendarDays size={14} />
-                            <span className="text-sm">{today}</span>
+                    <div className="admin-navbar-title">
+                        <h1 className="admin-navbar-mobile-title text-xl md:text-2xl font-bold text-slate-800">{activeSection || "Admin"}</h1>
+                        <div className="admin-navbar-desktop-title hidden sm:block">
+                            <h1 className="text-xl md:text-2xl font-bold text-slate-800">Admin Dashboard</h1>
+                            <div className="flex items-center gap-2 text-slate-500 mt-0.5">
+                                <CalendarDays size={14} />
+                                <span className="text-sm">{today}</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 {/* Right */}
-                <div className="flex items-center gap-3 md:gap-4">
+                <div className="admin-navbar-controls flex items-center gap-3 md:gap-4">
 
                     {/* Search */}
                     <div className="relative hidden lg:block">
@@ -109,22 +115,22 @@ export default function AdminNavbar({ sidebarOpen, onSidebarToggle }) {
                     <div className="relative">
                         <button
                             onClick={() => setOpenMenu(!openMenu)}
-                            className="flex items-center gap-2 md:gap-3 hover:bg-slate-100 px-2 md:px-3 py-2 rounded-xl transition"
+                            className="admin-profile-trigger flex items-center gap-2 md:gap-3 hover:bg-slate-100 px-2 md:px-3 py-2 rounded-xl transition"
                             aria-label="User menu"
                             aria-expanded={openMenu}
                             aria-haspopup="true"
                         >
                             <img
-                                src="https://i.pravatar.cc/150?img=32"
-                                alt="Admin"
+                                src={user?.profileImage || "https://ui-avatars.com/api/?name=Admin&background=0b1220&color=ffd46b"}
+                                alt={user ? `${user.firstName} ${user.lastName}` : "Administrator"}
                                 className="w-9 h-9 md:w-10 md:h-10 rounded-full border-2 border-green-700"
                             />
                             <div className="hidden md:block text-left">
                                 <h4 className="font-semibold text-slate-800 text-sm">
-                                    Admin User
+                                    {user ? `${user.firstName} ${user.lastName}` : "Administrator"}
                                 </h4>
                                 <p className="text-xs text-slate-500">
-                                    Super Admin
+                                    {user?.role || "Administrator"}
                                 </p>
                             </div>
                             <ChevronDown size={16} className={openMenu ? "rotate-180" : ""} />
@@ -145,7 +151,7 @@ export default function AdminNavbar({ sidebarOpen, onSidebarToggle }) {
                                     Settings
                                 </button>
                                 <hr className="my-1 border-slate-200" />
-                                <button className="w-full flex items-center gap-3 px-4 py-3 hover:bg-red-50 text-red-600 text-sm">
+                                <button onClick={handleLogout} className="w-full flex items-center gap-3 px-4 py-3 hover:bg-red-50 text-red-600 text-sm">
                                     <LogOut size={18} />
                                     Logout
                                 </button>
